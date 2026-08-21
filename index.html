@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ORIQ BAZAAR — Premium ishonchli do'kon. Sifatli smartfonlar, noutbuklar, aksessuarlar va aqlli soatlarni qulay narxlarda xarid qiling.">
+  <title>ORIQ BAZAAR — Premium ishonchli do'kon</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== NEXT-GEN PREMIUM DARK DESIGN SYSTEM ===== */
+    :root {
+      /* ORIQ BAZAAR — "Kechki bozor" (night market) palette:
+         deep indigo dusk, brass lantern gold, emerald teal, muted rust accents. */
+      --bg: #0A0D14;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1710 0%, #0a0d14 55%, #080a10 100%);
+      --bg-soft: #12151F;
+      --surface: rgba(20, 22, 32, 0.72);
+      --surface-border: rgba(212, 162, 76, 0.14);
+      --surface-hover: rgba(212, 162, 76, 0.1);
+      --primary: #D4A24C; /* Lantern brass gold */
+      --primary-glow: rgba(212, 162, 76, 0.28);
+      --primary-dark: #B8842E;
+      --accent: #2F8F7A; /* Bazaar emerald */
+      --accent-glow: rgba(47, 143, 122, 0.25);
+      --accent-2: #C0563F; /* Muted rust — market stamp */
+      --text: #F3EEE2;
+      --muted: #9C9789;
+      --line: rgba(212, 162, 76, 0.12);
+      --line-soft: rgba(212, 162, 76, 0.06);
+
+      --danger: #E0604A;
+      --danger-soft: rgba(224, 96, 74, 0.12);
+      --success: #3FA88C;
+      --success-soft: rgba(63, 168, 140, 0.12);
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.8);
+      --shadow-primary: 0 10px 30px rgba(212, 162, 76, 0.22);
+      --shadow-accent: 0 10px 30px rgba(47, 143, 122, 0.22);
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle, rgba(212,162,76,0.05) 1px, transparent 1.4px),
+        var(--bg-gradient);
+      background-size: 26px 26px, 100% 100%;
+      background-position: 0 0, 0 0;
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+    h1, h2, h3, h4, .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+    ::selection { background: var(--primary); color: #1a1508; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-body); -webkit-tap-highlight-color: transparent; cursor: pointer; border: none; background: none; }
+    button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    img { display: block; max-width: 100%; }
+    input, textarea, select { font-family: var(--font-body); }
+    .mono { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    .glow-blob-1 {
+      position: absolute; top: -100px; left: -100px; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212, 162, 76, 0.13) 0%, transparent 70%);
+      pointer-events: none; z-index: 0; animation: pulseGlow 12s infinite alternate;
+    }
+    .glow-blob-2 {
+      position: absolute; top: 400px; right: -150px; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(47, 143, 122, 0.1) 0%, transparent 70%);
+      pointer-events: none; z-index: 0; animation: pulseGlow 15s infinite alternate-reverse;
+    }
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.15) translate(40px, 30px); }
+    }
+
+    .btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-shine::after {
+      content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: skewX(-20deg); transition: left 0.6s ease; pointer-events: none; z-index: 1;
+    }
+    .btn-shine:hover::after { left: 130%; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #1A1508; padding: 14px 32px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 0.95rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-primary);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(139, 92, 246, 0.4);
+      filter: brightness(1.1);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      color: #fff; border: 1.5px solid var(--line); padding: 14px 32px; border-radius: var(--radius-md);
+      font-weight: 600; font-size: 0.95rem; background: rgba(255,255,255,0.02);
+      transition: var(--transition);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent); color: var(--accent);
+      background: rgba(6, 182, 212, 0.08); transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--surface); color: var(--text); border: 1.5px solid var(--surface-border);
+      padding: 12px 24px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem;
+      transition: var(--transition); backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover {
+      border-color: var(--primary); color: var(--primary);
+      background: rgba(139, 92, 246, 0.05);
+    }
+
+    .btn-icon-circle {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--surface-border); background: var(--surface); color: var(--muted);
+      transition: var(--transition); backdrop-filter: blur(10px);
+    }
+    .btn-icon-circle:hover { border-color: var(--primary); color: #fff; background: var(--surface-hover); }
+    .btn-icon-circle.danger:hover { border-color: var(--danger); color: #fff; background: var(--danger-soft); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      position: relative; z-index: 1;
+    }
+    .page-view.active { display: block; }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9, 9, 14, 0.7);
+      backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 5vw; display: flex; align-items: center; gap: 20px;
+      transition: var(--transition);
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer; }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: #14110A;
+      box-shadow: var(--shadow-primary);
+    }
+    .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.01em; color: #fff; white-space: nowrap; }
+    .logo span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    nav { display: flex; align-items: center; gap: 10px; margin-left: 30px; }
+    nav a {
+      font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      padding: 8px 16px; border-radius: 10px; transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+    nav a.active {
+      color: #fff; background: var(--surface);
+      border-color: var(--surface-border); box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+
+    .admin-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1.5px solid var(--surface-border); color: #fff; padding: 9px 18px;
+      background: var(--surface); backdrop-filter: blur(10px);
+      border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+      transition: var(--transition);
+    }
+    .admin-btn:hover { background: var(--surface-hover); border-color: var(--primary); transform: translateY(-1px); }
+    .admin-btn svg { width: 16px; height: 16px; color: var(--primary); }
+
+    .cart-btn {
+      position: relative; display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #1A1508;
+      padding: 9px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700;
+      white-space: nowrap; transition: var(--transition);
+      box-shadow: var(--shadow-primary);
+    }
+    .cart-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .cart-badge {
+      background: #fff; color: var(--primary-dark); font-size: 0.72rem; font-weight: 800;
+      min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cart-badge.bump { transform: scale(1.4); }
+
+    .hero {
+      padding: 80px 5vw 80px; position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .trust-chip {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--surface-border); color: var(--muted); padding: 6px 14px 6px 6px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+    .trust-chip .avatars { display: flex; }
+    .trust-chip .avatars span {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid var(--bg); display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 800; color: #fff; margin-left: -8px;
+    }
+    .trust-chip .avatars span:first-child { margin-left: 0; }
+    .trust-chip .avatars span:nth-child(1) { background: var(--primary); }
+    .trust-chip .avatars span:nth-child(2) { background: var(--accent); }
+    .trust-chip .avatars span:nth-child(3) { background: var(--accent-2); }
+    .trust-chip strong { color: #fff; }
+
+    .eyebrow {
+      color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); display: inline-block; border-radius: 2px; }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.05;
+      margin-bottom: 22px; letter-spacing: -0.03em; color: #fff;
+    }
+    .hero h1 span.gradient {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--primary) 15%, #E8C171 55%, var(--primary) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 540px; margin: 0 0 38px; line-height: 1.65; }
+
+    .cta-row { display: flex; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; margin-bottom: 40px; }
+    .hero-stats-row {
+      display: flex; gap: 40px; flex-wrap: wrap; position: relative; z-index: 1;
+      padding-top: 30px; border-top: 1.5px solid var(--surface-border);
+    }
+    .hero-stats-row .hs { display: flex; flex-direction: column; }
+    .hero-stats-row .hs .n { font-family: var(--font-mono); font-weight: 700; font-size: 1.6rem; color: var(--primary); }
+    .hero-stats-row .hs .l { font-size: 0.78rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    .hero-seal-wrap { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; height: 100%; }
+    .hero-showcase { position: relative; width: 100%; max-width: 400px; }
+    .hero-showcase img {
+      width: 100%; height: 380px; object-fit: cover; border-radius: var(--radius-lg);
+      border: 1.5px solid var(--surface-border);
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(139, 92, 246, 0.15);
+    }
+    .hero-float-card {
+      position: absolute; left: -24px; bottom: 40px; background: rgba(18, 17, 26, 0.85);
+      backdrop-filter: blur(16px); border: 1.5px solid var(--surface-border); border-radius: var(--radius-md);
+      padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+      box-shadow: var(--shadow-md);
+      animation: floatCard 3.5s ease-in-out infinite;
+    }
+    .hero-float-card .fc-ico {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--success-soft);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--success);
+    }
+    .hero-float-card .fc-t1 { font-size: 0.72rem; color: var(--muted); }
+    .hero-float-card .fc-t2 { font-size: 0.88rem; font-weight: 700; color: #fff; }
+
+    .hero-float-badge {
+      position: absolute; right: -20px; top: 40px; background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff; font-weight: 800; font-size: 0.78rem; padding: 10px 18px; border-radius: 12px;
+      box-shadow: var(--shadow-primary); transform: rotate(4deg);
+      animation: floatBadge 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes floatBadge { 0%,100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-8px); } }
+
+    /* ===== SIGNATURE: ikat zigzag divider ===== */
+    .bazaar-divider {
+      height: 15px; width: 100%;
+      background-image:
+        linear-gradient(135deg, var(--line) 25%, transparent 25%),
+        linear-gradient(225deg, var(--line) 25%, transparent 25%),
+        linear-gradient(45deg, var(--line) 25%, transparent 25%),
+        linear-gradient(315deg, var(--line) 25%, transparent 25%);
+      background-position: 9px 0, 9px 0, 0 0, 0 0;
+      background-size: 18px 18px; background-repeat: repeat-x;
+      opacity: 0.7;
+    }
+
+    .brand-strip {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 50px; padding: 30px 5vw; border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.01);
+    }
+    .brand-strip span {
+      color: var(--muted); font-size: 0.88rem; letter-spacing: 3px; font-weight: 700;
+      text-transform: uppercase; opacity: 0.4; transition: var(--transition);
+    }
+    .brand-strip span:hover { opacity: 1; color: var(--accent); }
+
+    .featured-section { padding: 90px 5vw; }
+    .featured-section h2 { font-size: 2.5rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; margin-bottom: 45px; text-align: center; }
+
+    .catalog-header-bar {
+      padding: 80px 5vw 20px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .catalog-header-bar h2 { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 24px; }
+    .catalog-search-large {
+      width: 100%; max-width: 620px; display: flex; align-items: center;
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: 20px;
+      padding: 16px 24px; gap: 14px; box-shadow: var(--shadow-sm); transition: var(--transition);
+      margin-bottom: 35px; backdrop-filter: blur(12px);
+    }
+    .catalog-search-large:focus-within {
+      border-color: var(--primary); box-shadow: var(--shadow-md), 0 0 0 4px var(--primary-glow);
+    }
+    .catalog-search-large input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 1.05rem; }
+    .catalog-search-large input::placeholder { color: var(--muted); }
+    .catalog-search-large svg { color: var(--primary); flex-shrink: 0; }
+
+    .chips { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; padding-bottom: 45px; }
+    .chip {
+      background: var(--surface); border: 1.5px solid var(--surface-border); color: var(--muted);
+      padding: 10px 26px; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+      transition: var(--transition); user-select: none; backdrop-filter: blur(10px);
+    }
+    .chip:hover { border-color: var(--primary); color: #fff; background: var(--surface-hover); }
+    .chip.active { color: #fff; background: var(--primary); border-color: var(--primary); box-shadow: var(--shadow-primary); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; }
+    .section-head .count { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px; padding: 30px 5vw 100px;
+    }
+    .card {
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: var(--radius-lg);
+      overflow: hidden; display: flex; flex-direction: column; backdrop-filter: blur(12px);
+      transition: var(--transition); position: relative;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 16px; right: 16px; z-index: 3;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 1.5px solid var(--surface-border);
+      box-shadow: inset 0 0 0 3px rgba(0,0,0,0.15);
+    }
+    .card:hover {
+      border-color: rgba(212, 162, 76, 0.35);
+      box-shadow: var(--shadow-md), 0 0 30px rgba(212, 162, 76, 0.12);
+      transform: translateY(-6px) rotate(-0.4deg);
+    }
+    .card-img-wrap {
+      position: relative; overflow: hidden; height: 250px; background: rgba(255,255,255,0.02);
+    }
+    .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .card:hover .card-img { transform: scale(1.08); }
+    .card-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      background: var(--accent-2); color: #fff; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(192, 86, 63, 0.35);
+    }
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-cat { color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .card-name { font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: #fff; }
+    .card-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 8px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1.5px dashed var(--line);
+    }
+    .price { font-family: var(--font-mono); font-size: 1.28rem; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+    .price-old { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); text-decoration: line-through; margin-left: 8px; }
+
+    .buy-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #1A1508; padding: 11px 20px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.82rem;
+      transition: var(--transition); box-shadow: var(--shadow-primary);
+    }
+    .buy-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty-state svg { margin: 0 auto 18px; opacity: 0.5; }
+    .empty-state p { font-size: 1.05rem; }
+
+    .cart-page-container {
+      max-width: 1100px; margin: 60px auto 100px; padding: 0 5vw;
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px;
+    }
+    .cart-page-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 30px; }
+    .cart-page-items {
+      background: var(--surface); border: 1.5px solid var(--surface-border);
+      border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .cart-summary-card {
+      background: var(--surface); border: 1.5px solid var(--surface-border);
+      border-radius: var(--radius-lg); padding: 28px; position: sticky; top: 110px;
+      height: fit-content; box-shadow: var(--shadow-md); backdrop-filter: blur(12px);
+    }
+    .cart-summary-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 24px; border-bottom: 1.5px solid var(--line); padding-bottom: 16px; }
+    .cart-summary-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 0.98rem; }
+    .cart-summary-total {
+      display: flex; justify-content: space-between; border-top: 1.5px dashed var(--line);
+      padding-top: 18px; margin-top: 18px; font-weight: 700; font-size: 1.35rem; color: var(--accent);
+      font-family: var(--font-mono);
+    }
+    .checkout-btn {
+      width: 100%; padding: 16px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #1A1508; font-size: 1rem; font-weight: 700; transition: var(--transition); box-shadow: var(--shadow-primary);
+    }
+    .checkout-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--surface-border);
+      background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; color: #fff; transition: var(--transition);
+    }
+    .qty-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    .cart-item-remove {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; align-self: flex-start;
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--surface-border); background: rgba(255,255,255,0.02); color: var(--muted);
+      transition: var(--transition); font-size: 0.9rem;
+    }
+    .cart-item-remove:hover { border-color: var(--danger); color: #fff; background: var(--danger-soft); }
+
+    .admin-container {
+      display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 72px);
+    }
+    .admin-sidebar {
+      background: rgba(18, 17, 26, 0.5); border-right: 1.5px solid var(--line);
+      padding: 35px 20px; display: flex; flex-direction: column; gap: 8px;
+      backdrop-filter: blur(16px);
+    }
+    .admin-menu-title {
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--muted); padding: 10px 16px; margin-bottom: 8px;
+    }
+    .admin-menu-item {
+      display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+      border-radius: 12px; font-size: 0.95rem; font-weight: 600; color: var(--muted);
+      transition: var(--transition); text-align: left; width: 100%; border: 1.5px solid transparent;
+    }
+    .admin-menu-item:hover { background: rgba(255,255,255,0.03); color: #fff; }
+    .admin-menu-item.active {
+      background: rgba(139, 92, 246, 0.08); color: var(--primary);
+      border-color: rgba(139, 92, 246, 0.15); box-shadow: var(--shadow-sm);
+    }
+    .admin-menu-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .admin-main { padding: 45px 5vw; position: relative; z-index: 1; }
+
+    .widgets-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; margin-bottom: 35px;
+    }
+    .widget-card {
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: var(--radius-lg);
+      padding: 26px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+    .widget-title { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; font-weight: 600; }
+    .widget-value { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 700; color: #fff; }
+
+    .widget-trend { font-size: 0.74rem; display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-weight: 700; }
+    .widget-trend.up { color: var(--success); background: var(--success-soft); padding: 4px 10px; border-radius: 8px; }
+    .widget-trend.down { color: var(--danger); background: var(--danger-soft); padding: 4px 10px; border-radius: 8px; }
+
+    .chart-container {
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 35px; backdrop-filter: blur(12px);
+    }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .chart-header h3 { font-size: 1.25rem; font-weight: 800; }
+    .chart-body { height: 240px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding-top: 20px; position: relative; }
+    .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+
+    .chart-bar {
+      width: 100%; max-width: 44px; background: linear-gradient(to top, var(--primary), var(--accent));
+      border-radius: 8px 8px 0 0;
+      height: 0;
+      transition: height 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+    }
+    .chart-bar:hover { filter: brightness(1.1); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4); }
+    .chart-bar-tooltip {
+      position: absolute; top: -35px; left: 50%; transform: translateX(-50%);
+      background: #12111A; color: #fff; font-size: 0.72rem; padding: 6px 10px;
+      border-radius: 6px; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+      white-space: nowrap; z-index: 5; border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-bar:hover .chart-bar-tooltip { opacity: 1; }
+    .chart-label { font-size: 0.75rem; color: var(--muted); margin-top: 10px; font-weight: 600; }
+
+    .table-container {
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); overflow-x: auto; backdrop-filter: blur(12px);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: rgba(255,255,255,0.02); padding: 18px 24px; font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; color: var(--muted); letter-spacing: 1px;
+      border-bottom: 1.5px solid var(--line); white-space: nowrap;
+    }
+    td { padding: 18px 24px; border-bottom: 1.5px solid var(--line-soft); font-size: 0.92rem; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.01); }
+
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+    }
+    .status-badge.pending { background: rgba(245, 158, 11, 0.1); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.2); }
+    .status-badge.done { background: var(--success-soft); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+    .form-box {
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: var(--radius-lg);
+      padding: 35px; box-shadow: var(--shadow-sm); max-width: 720px; backdrop-filter: blur(12px);
+    }
+    .input-group { margin-bottom: 18px; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .input-group input, .input-group textarea, .input-group select {
+      width: 100%; padding: 13px 18px; border: 1.5px solid var(--surface-border); border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.02); color: #fff; font-size: 0.95rem; transition: var(--transition);
+      outline: none;
+    }
+    .input-group textarea { min-height: 90px; resize: vertical; }
+    .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+      border-color: var(--primary); background: rgba(255,255,255,0.04); box-shadow: 0 0 0 4px var(--primary-glow);
+    }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .admin-auth-view {
+      max-width: 440px; margin: 100px auto 140px; padding: 45px 35px;
+      background: var(--surface); border: 1.5px solid var(--surface-border); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg); text-align: center; backdrop-filter: blur(16px);
+    }
+    .admin-auth-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+      box-shadow: var(--shadow-primary); color: #fff;
+    }
+
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; padding: 0 5vw 80px;
+    }
+    .feature-card {
+      background: var(--surface); border: 1.5px solid var(--surface-border);
+      border-radius: var(--radius-lg); padding: 32px 28px;
+      transition: var(--transition); text-align: center; backdrop-filter: blur(12px);
+    }
+    .feature-card:hover {
+      border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow-md);
+    }
+    .feature-icon {
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+    .feature-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .promo {
+      margin: 0 5vw 100px; background: rgba(18, 17, 26, 0.6); border-radius: var(--radius-xl);
+      padding: 70px 8vw; color: #fff; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+      box-shadow: var(--shadow-lg); border: 1.5px solid var(--surface-border);
+      backdrop-filter: blur(12px);
+    }
+    .promo::before {
+      content: ""; position: absolute; right: -10%; top: -50%; width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(47, 143, 122, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .promo h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; max-width: 620px; line-height: 1.15; position: relative; z-index: 1; }
+    .promo p { color: var(--muted); max-width: 520px; font-size: 1.05rem; line-height: 1.65; position: relative; z-index: 1; margin-bottom: 10px; }
+
+    footer {
+      background: #07070B; color: #fff; padding: 90px 5vw 40px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 60px;
+    }
+    .footer-brand .logo { color: #fff; font-size: 1.50rem; margin-bottom: 16px; }
+    .footer-brand p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; max-width: 280px; }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; margin-bottom: 24px; }
+    .footer-col a { display: block; color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; transition: var(--transition); }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom {
+      border-top: 1px solid var(--line); padding-top: 35px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { color: var(--muted); font-size: 0.88rem; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-socials a {
+      width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--surface-border);
+      display: flex; align-items: center; justify-content: center; color: var(--muted);
+      transition: var(--transition); background: rgba(255,255,255,0.01);
+    }
+    .footer-socials a:hover { border-color: var(--primary); color: #fff; background: rgba(139, 92, 246, 0.1); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 300;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; visibility: hidden; transition: var(--transition);
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: #111019; border-radius: var(--radius-xl); width: 100%; max-width: 520px;
+      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+      transform: scale(0.94) translateY(20px); transition: var(--transition);
+      border: 1px solid var(--surface-border);
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal-header { padding: 28px 32px 0; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-size: 1.35rem; font-weight: 800; }
+    .modal-body { padding: 24px 32px 32px; }
+
+    .close-btn {
+      background: rgba(255,255,255,0.03); border: 1.5px solid var(--surface-border); width: 38px; height: 38px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); color: var(--muted);
+    }
+    .close-btn:hover { background: var(--danger-soft); border-color: var(--danger); color: #fff; }
+
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column-reverse; gap: 10px; }
+    .toast {
+      background: #12111A; color: #fff; padding: 16px 24px; border-radius: 16px;
+      font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 12px;
+      box-shadow: var(--shadow-lg); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+      max-width: 360px; border: 1.5px solid var(--surface-border);
+    }
+    .toast.show { transform: translateX(0); }
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--danger); }
+    .toast.info { border-left: 4px solid var(--primary); }
+
+    .scroll-top {
+      position: fixed; bottom: 24px; left: 24px; z-index: 90;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-primary);
+      opacity: 0; transform: translateY(20px); transition: var(--transition);
+    }
+    .scroll-top.show { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 68px;
+      background: rgba(11, 10, 16, 0.85); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 1.5px solid var(--surface-border);
+      display: none; justify-content: space-around; align-items: center; z-index: 150;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+      transition: var(--transition);
+    }
+    .mob-nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      color: var(--muted); font-size: 0.72rem; font-weight: 600; text-decoration: none; flex: 1; height: 100%;
+      transition: var(--transition); position: relative;
+    }
+    .mob-nav-item svg { width: 22px; height: 22px; transition: transform 0.2s; }
+    .mob-nav-item:hover svg, .mob-nav-item.active svg { transform: translateY(-2px); }
+    .mob-nav-item:hover, .mob-nav-item.active { color: var(--accent); }
+
+    .cart-badge-mob {
+      position: absolute; top: 6px; right: calc(50% - 20px);
+      background: var(--primary); color: #fff; font-size: 0.65rem; font-weight: 800;
+      min-width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: var(--shadow-primary);
+    }
+    .cart-badge-mob.bump { transform: scale(1.4); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .hero-seal-wrap { order: -1; }
+      .hero-showcase { max-width: 320px; margin-top: 10px; }
+      .hero-showcase img { height: 280px; }
+      .admin-container { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        display: flex; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1.5px solid var(--line);
+        white-space: nowrap; padding: 12px; gap: 8px;
+      }
+      .admin-menu-item { flex: 0 0 auto; width: auto; }
+      .admin-menu-title { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cart-page-container { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 12px 4vw; gap: 10px; justify-content: space-between; }
+      nav { display: none; }
+      .admin-btn { display: none; }
+      .cart-btn { display: none; }
+      .hero { padding: 36px 5vw 40px; }
+      .hero h1 { font-size: 2.10rem; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+      .promo { padding: 40px 6vw; margin: 0 4vw 60px; }
+      .features { gap: 14px; padding: 0 4vw 60px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .widgets-grid { grid-template-columns: 1fr 1fr; }
+      .chart-body { height: 160px; }
+      .chart-bar { max-width: 24px; }
+      .mobile-nav { display: flex; }
+      body { padding-bottom: 68px; }
+      .modal { max-width: 96%; }
+      .modal-body { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-blob-1"></div>
+  <div class="glow-blob-2"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-wrap" onclick="navigate('/')">
+      <div class="logo-mark">OB</div>
+      <div class="logo">ORIQ <span>BAZAAR</span></div>
+    </div>
+
+    <nav>
+      <a href="#/" id="nav-home">Bosh sahifa</a>
+      <a href="#/katalog" id="nav-catalog">Katalog</a>
+      <a href="#/savat" id="nav-cart">Savat</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn btn-shine" onclick="navigate('/savat')">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+        <span class="cart-label">Savat</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- 1. HOME PAGE VIEW -->
+    <div id="view-home" class="page-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="trust-chip">
+            <div class="avatars">
+              <span>A</span><span>B</span><span>O</span>
+            </div>
+            <strong>1000+</strong> mamnun xaridorlar
+          </div>
+          <div class="eyebrow">Kafolatli premium texnikalar</div>
+          <h1>Sifatli va <span class="gradient">Ishonchli</span> mahsulotlar bazasi</h1>
+          <p>Eng so'nggi rusumdagi gadjetlar va maishiy texnikalarni qulay narxlarda va munosib kafolat bilan xarid qiling.</p>
+
+          <div class="cta-row">
+            <button class="btn-primary btn-shine" onclick="navigate('/katalog')">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"/></svg>
+              Katalogga o'tish
+            </button>
+            <button class="btn-ghost" onclick="document.getElementById('homePromoSection').scrollIntoView({behavior:'smooth'})">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Aksiyalar
+            </button>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="hs"><span class="n">100%</span><span class="l">Original</span></div>
+            <div class="hs"><span class="n">24/7</span><span class="l">Ko'mak</span></div>
+            <div class="hs"><span class="n">Tezkor</span><span class="l">Etkazish</span></div>
+            <div class="hs"><span class="n">1 Yil</span><span class="l">Kafolat</span></div>
+          </div>
+        </div>
+
+        <div class="hero-seal-wrap">
+          <div class="hero-showcase">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop" alt="Premium quloqchin">
+            <div class="hero-float-card">
+              <div class="fc-ico">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <div class="fc-t1">Status</div>
+                <div class="fc-t2">Mavjud (Omborda)</div>
+              </div>
+            </div>
+            <div class="hero-float-badge">🏮 TOP SOTUV</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="brand-strip">
+        <span>Apple</span>
+        <span>Samsung</span>
+        <span>Sony</span>
+        <span>LG</span>
+        <span>Xiaomi</span>
+        <span>JBL</span>
+      </div>
+      <div class="bazaar-divider"></div>
+
+      <section style="padding: 90px 0 40px;" class="reveal">
+        <div class="section-head" style="justify-content: center; text-align: center; margin-bottom: 45px;">
+          <h2 style="font-size:2.2rem;color:#fff;">Nega bizni tanlashadi?</h2>
+        </div>
+        <div class="features">
+          <div class="feature-card">
+            <div class="feature-icon" style="background: rgba(6, 182, 212, 0.1); color: var(--accent);">🚀</div>
+            <h3>Tez yetkazib berish</h3>
+            <p>Buyurtmangiz 1-3 ish kuni ichida butun O'zbekiston bo'ylab manzilingizga yetkaziladi.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">✅</div>
+            <h3>100% Original</h3>
+            <p>Barcha mahsulotlar rasmiy kafolatlangan va haqiqiy original brendlardir.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background: rgba(139, 92, 246, 0.1); color: var(--primary);">🛡️</div>
+            <h3>Rasmiy kafolat</h3>
+            <p>Har bir xaridingiz bilan birga rasmiy servis kafolat sertifikatiga ega bo'lasiz.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured-section reveal">
+        <h2>Tavsiya etilgan mahsulotlar</h2>
+        <div class="grid" id="featuredGrid" style="padding-top:0;"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn-secondary" onclick="navigate('/katalog')">Barcha mahsulotlarni ko'rish →</button>
+        </div>
+      </section>
+
+      <div class="bazaar-divider" style="margin-bottom: 40px;"></div>
+      <section class="promo reveal" id="homePromoSection">
+        <h2>Yangi chegirmalar haqida birinchilardan bo'lib biling!</h2>
+        <p>A'zo bo'ling va birinchi xaridingiz uchun maxsus 5% chegirma vaucherini qo'lga kiriting.</p>
+        <button class="btn-primary btn-shine" onclick="openSubscribe()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          A'zo bo'lish
+        </button>
+      </section>
+    </div>
+
+
+    <!-- 2. CATALOG PAGE VIEW -->
+    <div id="view-catalog" class="page-view">
+      <div class="catalog-header-bar">
+        <h2>Katalog</h2>
+        <div class="catalog-search-large">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="catalogSearchInput" placeholder="Mahsulot nomini qidirish..." oninput="handleSearch()">
+        </div>
+        <div class="chips" id="catalogChips"></div>
+      </div>
+
+      <div class="section-head" style="margin-top: 10px;">
+        <h3 id="catalogTitle" style="font-size: 1.6rem; color:#fff;">Barcha mahsulotlar</h3>
+        <span class="count" id="catalogProductCount">0 ta mahsulot</span>
+      </div>
+
+      <div class="grid" id="catalogGrid"></div>
+    </div>
+
+
+    <!-- 3. CART PAGE VIEW -->
+    <div id="view-cart" class="page-view">
+      <div class="cart-page-container">
+        <div>
+          <h2 class="cart-page-title">Xarid savati</h2>
+          <div class="cart-page-items" id="cartPageItems"></div>
+        </div>
+
+        <div>
+          <div class="cart-summary-card">
+            <h3 class="cart-summary-title">Buyurtma to'lovi</h3>
+            <div class="cart-summary-row">
+              <span>Mahsulotlar:</span>
+              <span id="summaryItemsCount" style="font-weight: 700; color:#fff;">0 ta</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>Yetkazib berish:</span>
+              <span style="color:var(--success);font-weight:700;">Bepul</span>
+            </div>
+            <div class="cart-summary-total">
+              <span>Jami:</span>
+              <span id="summaryTotal">0 so'm</span>
+            </div>
+            <button class="checkout-btn btn-shine" id="summaryCheckoutBtn" onclick="openCheckout()" style="margin-top: 24px;" disabled>Rasmiylashtirish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 4. ADMIN PAGE VIEW -->
+    <div id="view-admin" class="page-view">
+
+      <div id="adminAuthSection" class="admin-auth-view">
+        <div class="admin-auth-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h3 style="font-size:1.5rem;margin-bottom:8px;color:#fff;">Tizimga kirish</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:28px;">Admin boshqaruv paneli — faqat ruxsat etilgan GitHub akkaunt orqali kirish mumkin.</p>
+        <button class="btn-primary" onclick="startGithubLogin()" style="width:100%; gap:10px;">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.51 10.51 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          GitHub orqali kirish
+        </button>
+        <p id="adminAuthMsg" style="font-size:0.82rem;color:var(--danger);margin-top:16px;display:none;">Bu GitHub akkaunt admin panelga kirishga ruxsat etilmagan.</p>
+      </div>
+
+
+      <div id="adminDashboardSection" class="admin-container" style="display:none;">
+        <aside class="admin-sidebar">
+          <div class="admin-menu-title">Boshqaruv</div>
+          <button class="admin-menu-item active" id="btn-dash-dashboard" onclick="setAdminTab('dashboard')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            Dashboard
+          </button>
+          <button class="admin-menu-item" id="btn-dash-products" onclick="setAdminTab('products')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            Mahsulotlar
+          </button>
+          <button class="admin-menu-item" id="btn-dash-add" onclick="setAdminTab('add')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Yangi qo'shish
+          </button>
+          <button class="admin-menu-item" id="btn-dash-orders" onclick="setAdminTab('orders')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            Buyurtmalar
+          </button>
+
+          <div class="admin-menu-title" style="margin-top:20px;">Tizim</div>
+          <button class="admin-menu-item" onclick="handleAdminLogout()" style="color:var(--danger);">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            Chiqish
+          </button>
+        </aside>
+
+        <section class="admin-main">
+          <div id="dash-tab-dashboard" class="admin-tab-content">
+            <h2 style="font-size:1.8rem;margin-bottom:24px;color:#fff;">Umumiy Tahlillar</h2>
+
+            <div class="widgets-grid">
+              <div class="widget-card">
+                <div class="widget-title">Jami Sotuvlar</div>
+                <div class="widget-value" id="wdg-sales">0 so'm</div>
+                <div class="widget-trend up">📈 +12% o'sish</div>
+              </div>
+              <div class="widget-card">
+                <div class="widget-title">Buyurtmalar</div>
+                <div class="widget-value" id="wdg-orders">0 ta</div>
+                <div class="widget-trend up">📈 Bu oy yangi</div>
+              </div>
+              <div class="widget-card">
+                <div class="widget-title">Omborda Mahsulotlar</div>
+                <div class="widget-value" id="wdg-products">0 ta</div>
+                <div class="widget-trend">Aktual baza</div>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <div class="chart-header">
+                <h3>Savdo ko'rsatkichi (Oxirgi 6 kun)</h3>
+                <span style="color:var(--muted);font-size:0.8rem;">Auto-generatsiya</span>
+              </div>
+              <div class="chart-body" id="salesChartBody"></div>
+            </div>
+          </div>
+
+          <div id="dash-tab-products" class="admin-tab-content" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+              <h2 style="font-size:1.8rem;color:#fff;">Mahsulotlar Ombori</h2>
+              <button class="btn-secondary" onclick="resetProductsToDefault()">Katalog Resetlash</button>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rasm</th>
+                    <th>Nom</th>
+                    <th>Kategoriya</th>
+                    <th>Narx</th>
+                    <th>Eski Narx</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="dash-tab-add" class="admin-tab-content" style="display:none;">
+            <h2 style="font-size:1.8rem;margin-bottom:24px;color:#fff;" id="adminFormTitle">Yangi mahsulot qo'shish</h2>
+            <div class="form-box">
+              <div class="input-group">
+                <label>Nom *</label>
+                <input type="text" id="admProdName" placeholder="Masalan: Galaxy S25 Pro">
+              </div>
+              <div class="input-row">
+                <div class="input-group">
+                  <label>Kategoriya *</label>
+                  <select id="admProdCat"></select>
+                </div>
+                <div class="input-group">
+                  <label>Narxi (So'mda) *</label>
+                  <input type="number" id="admProdPrice" placeholder="Masalan: 12000000">
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="input-group">
+                  <label>Eski Narxi (Ixtiyoriy)</label>
+                  <input type="number" id="admProdOldPrice" placeholder="Eski narxi...">
+                </div>
+                <div class="input-group">
+                  <label>Badge (Ixtiyoriy)</label>
+                  <input type="text" id="admProdBadge" placeholder="Masalan: HIT, YANGI, -15%">
+                </div>
+              </div>
+              <div class="input-group">
+                <label>Tavsif *</label>
+                <textarea id="admProdDesc" placeholder="Mahsulot haqida tavsif yozing..."></textarea>
+              </div>
+              <div class="input-group">
+                <label>Rasm Manzili (URL) *</label>
+                <input type="url" id="admProdImg" placeholder="Rasm havolasi (URL)...">
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn-primary" onclick="saveProductFromForm()">Saqlash</button>
+                <button class="btn-secondary" onclick="clearAdminProductForm()">Tozalash</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dash-tab-orders" class="admin-tab-content" style="display:none;">
+            <h2 style="font-size:1.8rem;margin-bottom:24px;color:#fff;">Kelgan Buyurtmalar</h2>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Xaridor</th>
+                    <th>Telefon</th>
+                    <th>Manzil</th>
+                    <th>Mahsulotlar</th>
+                    <th>Summa</th>
+                    <th>Holat</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <div class="mobile-nav">
+    <a href="#/" id="mob-nav-home" class="mob-nav-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Bosh sahifa</span>
+    </a>
+    <a href="#/katalog" id="mob-nav-catalog" class="mob-nav-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+      <span>Katalog</span>
+    </a>
+    <a href="#/savat" id="mob-nav-cart" class="mob-nav-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+      <span>Savat</span>
+      <span class="cart-badge-mob" id="cartBadgeMob">0</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">ORIQ <span>BAZAAR</span></div>
+        <p>Sifatli va ishonchli mahsulotlar bazasi. O'zbekiston bo'ylab eng tez yetkazib berish xizmati.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sahifalar</h4>
+        <a href="#/">Bosh sahifa</a>
+        <a href="#/katalog">Katalog</a>
+        <a href="#/savat">Savat</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kategoriyalar</h4>
+        <a href="#/katalog" onclick="setFilter('Smartfonlar')">Smartfonlar</a>
+        <a href="#/katalog" onclick="setFilter('Noutbuklar')">Noutbuklar</a>
+        <a href="#/katalog" onclick="setFilter('Aksessuarlar')">Aksessuarlar</a>
+      </div>
+      <div class="footer-col">
+        <h4>Bog'lanish</h4>
+        <a href="tel:+998901234567">📞 +998 90 123 45 67</a>
+        <a href="mailto:info@oriqbazaar.uz">✉️ info@oriqbazaar.uz</a>
+        <a href="#/">📍 Toshkent, O'zbekiston</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ORIQ BAZAAR. Barcha huquqlar himoyalangan.</p>
+      <div class="footer-socials">
+        <a href="#/" aria-label="Telegram"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        <a href="#/" aria-label="Instagram"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yuqoriga">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📦 Buyurtma berish</h3>
+        <button class="close-btn" onclick="closeCheckout()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Ismingiz *</label>
+          <input type="text" id="orderName" placeholder="To'liq ismingiz">
+        </div>
+        <div class="input-group">
+          <label>Telefon raqamingiz *</label>
+          <input type="tel" id="orderPhone" placeholder="+998 90 123 45 67">
+        </div>
+        <div class="input-group">
+          <label>Yetkazib berish manzili *</label>
+          <input type="text" id="orderAddress" placeholder="Viloyat, shahar, ko'cha, xonadon...">
+        </div>
+        <div class="input-group">
+          <label>Qo'shimcha izoh (ixtiyoriy)</label>
+          <textarea id="orderNote" placeholder="Kuryer uchun eslatmalar..."></textarea>
+        </div>
+        <div style="background:rgba(255,255,255,0.02);border:1.5px solid var(--surface-border);border-radius:12px;padding:16px;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--muted);font-size:0.9rem;">To'lov miqdori:</span>
+            <span id="checkoutTotal" style="font-family:'JetBrains Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--accent);">0 so'm</span>
+          </div>
+        </div>
+        <button class="btn-primary btn-shine" onclick="submitOrder()" style="width:100%;">Buyurtmani yakunlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIBE MODAL -->
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal" onclick="event.stopPropagation()" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>📬 Chegirmalarga a'zo bo'lish</h3>
+        <button class="close-btn" onclick="closeSubscribe()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:20px;">Yangi chegirmalar va yangiliklar haqida birinchi bo'lib xabardor bo'ling!</p>
+        <div class="input-group">
+          <label>Ismingiz</label>
+          <input type="text" id="subName" placeholder="Ismingiz">
+        </div>
+        <div class="input-group">
+          <label>Telefon raqamingiz</label>
+          <input type="tel" id="subPhone" placeholder="+998 90 123 45 67">
+        </div>
+        <button class="btn-primary btn-shine" onclick="submitSubscribe()" style="width:100%;">A'zo bo'lish</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Safe in-memory storage with localStorage persistence when available
+    const Storage = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      },
+      getSession(key, fallback) {
+        try {
+          const val = sessionStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) { return fallback; }
+      },
+      setSession(key, value) {
+        try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      },
+      removeSession(key) {
+        try { sessionStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "iPhone 15 Pro Max", category: "Smartfonlar", price: 18500000, oldPrice: 20000000, desc: "A17 Pro chip, 48MP kamera, titanium dizayn. Eng kuchli iPhone.", img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=600&auto=format&fit=crop", badge: "HIT" },
+      { id: 2, name: "Samsung Galaxy S24 Ultra", category: "Smartfonlar", price: 17200000, oldPrice: 18500000, desc: "AI bilan jihozlangan, S Pen qo'llab-quvvatlovchi flagman smartfon.", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=600&auto=format&fit=crop", badge: "YANGI" },
+      { id: 3, name: "Xiaomi 14 Pro", category: "Smartfonlar", price: 8900000, oldPrice: null, desc: "Leica kamera, Snapdragon 8 Gen 3, tez quvvatlash.", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=600&auto=format&fit=crop", badge: null },
+      { id: 4, name: "MacBook Pro 16\" M3 Max", category: "Noutbuklar", price: 42000000, oldPrice: 45000000, desc: "M3 Max chip, 36GB RAM, 18 soat batareya. Professional uchun.", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop", badge: "TOP" },
+      { id: 5, name: "ASUS ROG Strix G16", category: "Noutbuklar", price: 22500000, oldPrice: null, desc: "RTX 4070, Intel i9, 16\" 240Hz ekran. O'yin uchun qurilgan.", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=600&auto=format&fit=crop", badge: null },
+      { id: 6, name: "Lenovo ThinkPad X1 Carbon", category: "Noutbuklar", price: 19800000, oldPrice: 21000000, desc: "Ultra yengil, 14\" 2.8K OLED, biznes uchun ideal noutbuk.", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=600&auto=format&fit=crop", badge: "-5%" },
+      { id: 7, name: "AirPods Pro (2-avlod)", category: "Aksessuarlar", price: 3200000, oldPrice: 3500000, desc: "Adaptiv shovqinni bekor qilish, USB-C, 6 soat ishlash.", img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?q=80&w=600&auto=format&fit=crop", badge: "HIT" },
+      { id: 8, name: "Sony WH-1000XM5", category: "Aksessuarlar", price: 4800000, oldPrice: null, desc: "Sanoatdagi eng yaxshi shovqinni bekor qilish, 30 soat batareya.", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop", badge: null },
+      { id: 9, name: "Apple Watch Ultra 2", category: "Aqlli soatlar", price: 12800000, oldPrice: null, desc: "Titanium korpus, 36 soat batareya, GPS + Cellular.", img: "https://images.unsplash.com/photo-1546868871-af0de0ae72be?q=80&w=600&auto=format&fit=crop", badge: "YANGI" }
+    ];
+
+    let products = Storage.get('oriq_products', [...DEFAULT_PRODUCTS]);
+    let cart = Storage.get('oriq_cart', []);
+    let orders = Storage.get('oriq_orders', [
+      { id: "ORD-X39B", date: "2026-08-18 10:14", customer: { name: "Azizbek Rahimov", phone: "+998 90 999 11 22", address: "Toshkent sh., Chilonzor 5-daha" }, items: [{ name: "iPhone 15 Pro Max", qty: 1, price: 18500000 }], total: 18500000, status: "pending" },
+      { id: "ORD-H82A", date: "2026-08-19 09:20", customer: { name: "Malika Soliyeva", phone: "+998 93 111 22 33", address: "Samarqand sh., Registon ko'chasi" }, items: [{ name: "AirPods Pro (2-avlod)", qty: 2, price: 3200000 }], total: 6400000, status: "done" }
+    ]);
+    let currentFilter = 'Barchasi';
+    let searchQuery = '';
+    let isAdminLoggedIn = Storage.getSession('oriq_admin_logged', false);
+    let activeAdminTab = 'dashboard';
+    let editingProductId = null;
+    // Cloudflare Worker manzilini shu yerga qo'ying (masalan: https://oriq-bazaar-admin-auth.SIZNING-SUBDOMAIN.workers.dev)
+    const AUTH_WORKER_URL = 'BU_YERGA_WORKER_URL_QOYING';
+    const ADMIN_ROUTE_SLUG = 'boshqaruv-7f3k';
+    const CATEGORIES = ['Barchasi', 'Smartfonlar', 'Noutbuklar', 'Aksessuarlar', 'Aqlli soatlar'];
+
+    const saveProducts = () => Storage.set('oriq_products', products);
+    const saveCart = () => Storage.set('oriq_cart', cart);
+    const saveOrders = () => Storage.set('oriq_orders', orders);
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function formatPrice(n) {
+      const num = Number(n) || 0;
+      return num.toLocaleString('uz-UZ').replace(/,/g, ' ') + " so'm";
+    }
+
+    // ===== ROUTER =====
+    function handleRouting() {
+      const hash = window.location.hash || '#/';
+
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('header nav a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll('.mobile-nav .mob-nav-item').forEach(item => item.classList.remove('active'));
+
+      if (hash === '#/' || hash === '') {
+        document.getElementById('view-home').classList.add('active');
+        document.getElementById('nav-home').classList.add('active');
+        document.getElementById('mob-nav-home').classList.add('active');
+        renderHomeProducts();
+      } else if (hash.startsWith('#/katalog')) {
+        document.getElementById('view-catalog').classList.add('active');
+        document.getElementById('nav-catalog').classList.add('active');
+        document.getElementById('mob-nav-catalog').classList.add('active');
+        renderCatalogChips();
+        renderCatalogProducts();
+      } else if (hash.startsWith('#/savat')) {
+        document.getElementById('view-cart').classList.add('active');
+        document.getElementById('nav-cart').classList.add('active');
+        document.getElementById('mob-nav-cart').classList.add('active');
+        renderCartPage();
+      } else if (hash.startsWith('#/' + ADMIN_ROUTE_SLUG)) {
+        document.getElementById('view-admin').classList.add('active');
+        checkAuthTokenInUrl();
+        renderAdminView();
+      } else {
+        // Noma'lum manzil — bosh sahifaga qaytariladi (admin panel taxmin qilib topilmasin)
+        document.getElementById('view-home').classList.add('active');
+        document.getElementById('nav-home').classList.add('active');
+        document.getElementById('mob-nav-home').classList.add('active');
+        renderHomeProducts();
+      }
+
+      window.scrollTo(0, 0);
+      initReveal();
+    }
+
+    const navigate = (path) => { window.location.hash = '#' + path; };
+
+    function toggleTheme() {
+      showToast("Premium qorong'u rejim faollashtirilgan", 'info');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      toast.innerHTML = `<span>${icons[type] || ''}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => { toast.classList.add('show'); });
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    function renderHomeProducts() {
+      const grid = document.getElementById('featuredGrid');
+      const featured = products.slice(0, 3);
+      grid.innerHTML = featured.map(p => renderProductCardHTML(p)).join('');
+      initReveal();
+    }
+
+    function renderCatalogChips() {
+      const container = document.getElementById('catalogChips');
+      container.innerHTML = CATEGORIES.map(cat =>
+        `<button class="chip ${currentFilter === cat ? 'active' : ''}" onclick="setFilter('${cat}')">${cat}</button>`
+      ).join('');
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      if (!window.location.hash.startsWith('#/katalog')) {
+        navigate('/katalog');
+        setTimeout(() => { renderCatalogChips(); renderCatalogProducts(); }, 0);
+        return;
+      }
+      renderCatalogChips();
+      renderCatalogProducts();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('catalogSearchInput').value.toLowerCase().trim();
+      renderCatalogProducts();
+    }
+
+    function renderCatalogProducts() {
+      const grid = document.getElementById('catalogGrid');
+      const filtered = products.filter(p => {
+        const matchCat = currentFilter === 'Barchasi' || p.category === currentFilter;
+        const matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('catalogProductCount').textContent = `${filtered.length} ta mahsulot`;
+      document.getElementById('catalogTitle').textContent = currentFilter === 'Barchasi' ? 'Barcha mahsulotlar' : currentFilter;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <p>Mahsulotlar topilmadi.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => renderProductCardHTML(p)).join('');
+      initReveal();
+    }
+
+    function renderProductCardHTML(p) {
+      return `
+        <div class="card reveal">
+          <div class="card-img-wrap">
+            <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" class="card-img" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%2312111A%22 width=%22400%22 height=%22300%22/><text fill=%22%238e8e93%22 font-family=%22sans-serif%22 font-size=%2216%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22>Rasm yuklanmadi</text></svg>'">
+            ${p.badge ? `<div class="card-badge">${escapeHtml(p.badge)}</div>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${escapeHtml(p.category)}</div>
+            <div class="card-name">${escapeHtml(p.name)}</div>
+            <div class="card-desc">${escapeHtml(p.desc)}</div>
+            <div class="card-foot">
+              <div>
+                <span class="price">${formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<span class="price-old">${formatPrice(p.oldPrice)}</span>` : ''}
+              </div>
+              <button class="buy-btn btn-shine" onclick="addToCart(${p.id})">Olish</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: productId, qty: 1 });
+
+      saveCart();
+      updateCartBadge();
+      showToast(`"${product.name}" savatga qo'shildi!`);
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      const badgeMob = document.getElementById('cartBadgeMob');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      if (badge) {
+        badge.textContent = totalItems;
+        badge.classList.add('bump');
+        setTimeout(() => badge.classList.remove('bump'), 300);
+      }
+      if (badgeMob) {
+        badgeMob.textContent = totalItems;
+        badgeMob.classList.add('bump');
+        setTimeout(() => badgeMob.classList.remove('bump'), 300);
+      }
+    }
+
+    function renderCartPage() {
+      const container = document.getElementById('cartPageItems');
+      const checkoutBtn = document.getElementById('summaryCheckoutBtn');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:40px;color:var(--muted);">
+            <p style="font-size:1.1rem;margin-bottom:14px;">Savatingiz hozircha bo'sh.</p>
+            <button class="btn-primary" onclick="navigate('/katalog')">Katalogga o'tish</button>
+          </div>`;
+        checkoutBtn.disabled = true;
+      } else {
+        container.innerHTML = cart.map(item => {
+          const p = products.find(pr => pr.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="cart-item" style="border-bottom: 1px solid var(--line); padding-bottom:20px; display:flex; gap:16px;">
+              <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" class="cart-item-img" style="width:90px;height:90px; object-fit:cover; border-radius:12px; border:1px solid var(--surface-border);">
+              <div class="cart-item-info" style="flex:1; display:flex; flex-direction:column; gap:4px;">
+                <div class="cart-item-name" style="font-size:1.05rem; font-weight:700; color:#fff;">${escapeHtml(p.name)}</div>
+                <div class="cart-item-price" style="font-size:1.05rem; font-weight:800; color:var(--accent); margin:4px 0 8px;">${formatPrice(p.price * item.qty)}</div>
+                <div class="cart-item-controls" style="display:flex; align-items:center; gap:10px;">
+                  <button class="qty-btn" onclick="updateQty(${p.id}, -1)">−</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+                </div>
+              </div>
+              <button class="cart-item-remove" onclick="removeFromCart(${p.id})">✕</button>
+            </div>`;
+        }).join('');
+        checkoutBtn.disabled = false;
+      }
+
+      document.getElementById('summaryItemsCount').textContent = `${totalItems} ta`;
+      document.getElementById('summaryTotal').textContent = formatPrice(getCartTotal());
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.qty : 0);
+      }, 0);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+      saveCart();
+      updateCartBadge();
+      renderCartPage();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      saveCart();
+      updateCartBadge();
+      renderCartPage();
+      showToast("Mahsulot savatdan o'chirildi.", 'info');
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) return;
+      document.getElementById('checkoutTotal').textContent = formatPrice(getCartTotal());
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+    function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
+
+    function submitOrder() {
+      const name = document.getElementById('orderName').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const address = document.getElementById('orderAddress').value.trim();
+      const note = document.getElementById('orderNote').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast("Majburiy maydonlarni to'ldiring!", 'error');
+        return;
+      }
+
+      const newOrder = {
+        id: "ORD-" + Math.floor(1000 + Math.random() * 9000).toString(16).toUpperCase(),
+        date: new Date().toISOString().replace('T', ' ').substring(0, 16),
+        customer: { name, phone, address, note },
+        items: cart.map(item => {
+          const p = products.find(pr => pr.id === item.id);
+          return { name: p?.name || "Noma'lum", qty: item.qty, price: p?.price || 0 };
+        }),
+        total: getCartTotal(),
+        status: 'pending'
+      };
+
+      orders.push(newOrder);
+      saveOrders();
+
+      cart = [];
+      saveCart();
+      updateCartBadge();
+      renderCartPage();
+      closeCheckout();
+
+      document.getElementById('orderName').value = '';
+      document.getElementById('orderPhone').value = '';
+      document.getElementById('orderAddress').value = '';
+      document.getElementById('orderNote').value = '';
+
+      showToast(`Buyurtma #${newOrder.id} muvaffaqiyatli jo'natildi!`, 'success');
+      navigate('/');
+    }
+
+    function openSubscribe() { document.getElementById('subscribeModal').classList.add('open'); }
+    function closeSubscribe() { document.getElementById('subscribeModal').classList.remove('open'); }
+    function submitSubscribe() {
+      const name = document.getElementById('subName').value.trim();
+      const phone = document.getElementById('subPhone').value.trim();
+      if (!name || !phone) {
+        showToast("Ma'lumotlarni to'ldiring!", 'error');
+        return;
+      }
+      showToast(`${name}, a'zo bo'lganingiz uchun rahmat!`, 'success');
+      document.getElementById('subName').value = '';
+      document.getElementById('subPhone').value = '';
+      closeSubscribe();
+    }
+
+    function startGithubLogin() {
+      window.location.href = AUTH_WORKER_URL.replace(/\/$/, '') + '/login';
+    }
+
+    async function checkAuthTokenInUrl() {
+      const hash = window.location.hash || '';
+      const qIndex = hash.indexOf('?');
+      if (qIndex === -1) return;
+
+      const params = new URLSearchParams(hash.substring(qIndex + 1));
+      const token = params.get('auth');
+      const authError = params.get('auth_error');
+      const cleanHash = hash.substring(0, qIndex);
+
+      if (authError) {
+        history.replaceState(null, '', window.location.pathname + cleanHash);
+        const msg = document.getElementById('adminAuthMsg');
+        if (msg) msg.style.display = 'block';
+        return;
+      }
+
+      if (token) {
+        history.replaceState(null, '', window.location.pathname + cleanHash);
+        try {
+          const res = await fetch(AUTH_WORKER_URL.replace(/\/$/, '') + '/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            isAdminLoggedIn = true;
+            Storage.setSession('oriq_admin_logged', true);
+            Storage.setSession('oriq_admin_token', token);
+            renderAdminView();
+            showToast(`Xush kelibsiz, ${data.username}!`, 'success');
+          } else {
+            const msg = document.getElementById('adminAuthMsg');
+            if (msg) msg.style.display = 'block';
+          }
+        } catch (e) {
+          showToast("Tasdiqlashda xatolik yuz berdi.", 'error');
+        }
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminLoggedIn = false;
+      Storage.removeSession('oriq_admin_logged');
+      Storage.removeSession('oriq_admin_token');
+      renderAdminView();
+      showToast("Tizimdan chiqildi.", 'info');
+      navigate('/');
+    }
+
+    function renderAdminView() {
+      const authSec = document.getElementById('adminAuthSection');
+      const dashSec = document.getElementById('adminDashboardSection');
+
+      if (isAdminLoggedIn) {
+        authSec.style.display = 'none';
+        dashSec.style.display = 'grid';
+        loadAdminCategories();
+        setAdminTab(activeAdminTab);
+      } else {
+        authSec.style.display = 'block';
+        dashSec.style.display = 'none';
+      }
+    }
+
+    function setAdminTab(tabId) {
+      activeAdminTab = tabId;
+      document.querySelectorAll('.admin-menu-item').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-dash-${tabId}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.querySelectorAll('.admin-tab-content').forEach(content => content.style.display = 'none');
+      const tabContent = document.getElementById(`dash-tab-${tabId}`);
+      if (tabContent) tabContent.style.display = 'block';
+
+      if (tabId === 'dashboard') renderAdminDashboard();
+      else if (tabId === 'products') renderAdminProducts();
+      else if (tabId === 'orders') renderAdminOrders();
+    }
+
+    function renderAdminDashboard() {
+      const sales = orders.reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('wdg-sales').textContent = formatPrice(sales);
+      document.getElementById('wdg-orders').textContent = `${orders.length} ta`;
+      document.getElementById('wdg-products').textContent = `${products.length} ta`;
+
+      const chartBody = document.getElementById('salesChartBody');
+      const last6Days = [
+        { label: 'Dush', value: 80 }, { label: 'Sesh', value: 45 }, { label: 'Chor', value: 90 },
+        { label: 'Pay', value: 65 }, { label: 'Jum', value: 110 }, { label: 'Sha', value: 130 }
+      ];
+
+      chartBody.innerHTML = last6Days.map(d => `
+        <div class="chart-bar-wrap">
+          <div class="chart-bar" style="height: 0px;" data-height="${d.value}">
+            <div class="chart-bar-tooltip">${formatPrice(d.value * 150000)}</div>
+          </div>
+          <div class="chart-label">${d.label}</div>
+        </div>
+      `).join('');
+
+      setTimeout(() => {
+        chartBody.querySelectorAll('.chart-bar').forEach(bar => {
+          bar.style.height = `${bar.dataset.height}px`;
+        });
+      }, 50);
+    }
+
+    function renderAdminProducts() {
+      const tbody = document.getElementById('adminProductsTableBody');
+      if (products.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">Mahsulotlar yo'q.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td><img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;border:1.5px solid var(--line);"></td>
+          <td style="font-weight:700; color:#fff;">${escapeHtml(p.name)}</td>
+          <td>${escapeHtml(p.category)}</td>
+          <td style="font-weight:700;color:var(--accent);">${formatPrice(p.price)}</td>
+          <td>${p.oldPrice ? formatPrice(p.oldPrice) : '—'}</td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-icon-circle" onclick="startEditProduct(${p.id})" title="Tahrirlash">✏️</button>
+              <button class="btn-icon-circle danger" onclick="deleteProductFromAdmin(${p.id})" title="O'chirish">✕</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function loadAdminCategories() {
+      const select = document.getElementById('admProdCat');
+      if (select) {
+        select.innerHTML = CATEGORIES.filter(c => c !== 'Barchasi').map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+    }
+
+    function saveProductFromForm() {
+      const name = document.getElementById('admProdName').value.trim();
+      const category = document.getElementById('admProdCat').value;
+      const price = parseInt(document.getElementById('admProdPrice').value);
+      const oldPrice = parseInt(document.getElementById('admProdOldPrice').value) || null;
+      const badge = document.getElementById('admProdBadge').value.trim() || null;
+      const desc = document.getElementById('admProdDesc').value.trim();
+      const img = document.getElementById('admProdImg').value.trim();
+
+      if (!name || isNaN(price) || !desc || !img) {
+        showToast("Barcha majburiy maydonlarni kiriting!", 'error');
+        return;
+      }
+
+      if (editingProductId) {
+        const p = products.find(pr => pr.id === editingProductId);
+        if (p) {
+          Object.assign(p, { name, category, price, oldPrice, badge, desc, img });
+          showToast("Mahsulot muvaffaqiyatli tahrirlandi!");
+        }
+        editingProductId = null;
+        document.getElementById('adminFormTitle').textContent = "Yangi mahsulot qo'shish";
+      } else {
+        const newP = { id: Date.now(), name, category, price, oldPrice, badge, desc, img };
+        products.push(newP);
+        showToast("Yangi mahsulot omborga qo'shildi!");
+      }
+
+      saveProducts();
+      clearAdminProductForm();
+      setAdminTab('products');
+    }
+
+    function startEditProduct(id) {
+      const p = products.find(pr => pr.id === id);
+      if (!p) return;
+
+      editingProductId = id;
+      document.getElementById('adminFormTitle').textContent = "Mahsulotni tahrirlash";
+
+      document.getElementById('admProdName').value = p.name;
+      document.getElementById('admProdCat').value = p.category;
+      document.getElementById('admProdPrice').value = p.price;
+      document.getElementById('admProdOldPrice').value = p.oldPrice || '';
+      document.getElementById('admProdBadge').value = p.badge || '';
+      document.getElementById('admProdDesc').value = p.desc;
+      document.getElementById('admProdImg').value = p.img;
+
+      setAdminTab('add');
+    }
+
+    function resetProductsToDefault() {
+      if (!confirm("Barcha mahsulotlarni standart holatga qaytarishni xohlaysizmi?")) return;
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveProducts();
+      renderAdminProducts();
+      showToast("Mahsulotlar resetlandi.", "info");
+    }
+
+    function deleteProductFromAdmin(id) {
+      if (!confirm("Mahsulotni o'chirishga ishonchingiz komilmi?")) return;
+      products = products.filter(p => p.id !== id);
+      saveProducts();
+      renderAdminProducts();
+      showToast("Mahsulot o'chirildi.", "info");
+    }
+
+    function clearAdminProductForm() {
+      document.getElementById('admProdName').value = '';
+      document.getElementById('admProdPrice').value = '';
+      document.getElementById('admProdOldPrice').value = '';
+      document.getElementById('admProdBadge').value = '';
+      document.getElementById('admProdDesc').value = '';
+      document.getElementById('admProdImg').value = '';
+      editingProductId = null;
+      document.getElementById('adminFormTitle').textContent = "Yangi mahsulot qo'shish";
+    }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById('adminOrdersTableBody');
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px;">Buyurtmalar yo'q.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = orders.slice().reverse().map(o => `
+        <tr>
+          <td style="font-weight:700; color:#fff;">${o.id}</td>
+          <td>${escapeHtml(o.customer.name)}</td>
+          <td><a href="tel:${escapeHtml(o.customer.phone)}" style="color:var(--accent);">${escapeHtml(o.customer.phone)}</a></td>
+          <td>${escapeHtml(o.customer.address)}</td>
+          <td style="font-size:0.82rem; max-width:180px; color:var(--muted);">${o.items.map(i => `${escapeHtml(i.name)} (${i.qty}x)`).join(', ')}</td>
+          <td style="font-weight:700;color:var(--accent);">${formatPrice(o.total)}</td>
+          <td>
+            <span class="status-badge ${o.status === 'pending' ? 'pending' : 'done'}">
+              ${o.status === 'pending' ? 'Kutilmoqda' : 'Yetkazildi'}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex;gap:4px;">
+              ${o.status === 'pending' ? `<button class="btn-icon-circle" onclick="approveOrder('${o.id}')" title="Yetkazildi deb belgilash">✅</button>` : ''}
+              <button class="btn-icon-circle danger" onclick="deleteOrder('${o.id}')" title="O'chirish">✕</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function approveOrder(id) {
+      const o = orders.find(ord => ord.id === id);
+      if (o) {
+        o.status = 'done';
+        saveOrders();
+        renderAdminOrders();
+        showToast("Buyurtma bajarilgan deb belgilandi.");
+      }
+    }
+
+    function deleteOrder(id) {
+      if (!confirm("Buyurtmani o'chirmoqchimisiz?")) return;
+      orders = orders.filter(o => o.id !== id);
+      saveOrders();
+      renderAdminOrders();
+      showToast("Buyurtma o'chirildi.", "info");
+    }
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal:not(.in-view)').forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('hashchange', handleRouting);
+    window.addEventListener('load', () => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      handleRouting();
+      updateCartBadge();
+
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) scrollTopBtn.classList.add('show');
+        else scrollTopBtn.classList.remove('show');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCheckout();
+        closeSubscribe();
+      }
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', () => overlay.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>

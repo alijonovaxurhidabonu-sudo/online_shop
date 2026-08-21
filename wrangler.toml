@@ -1,0 +1,22 @@
+name = "oriq-bazaar-admin-auth"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# GitHub OAuth App yaratganda olgan Client ID (bu sir emas, shu yerga yozsa bo'ladi)
+GITHUB_CLIENT_ID = "BU_YERGA_CLIENT_ID_QOYING"
+
+# Saytingiz manzili (GitHub Pages), oxirida / bilan
+SITE_URL = "https://SIZNING_USERNAME.github.io/SIZNING_REPO/"
+
+# Faqat shu GitHub username(lar)ga ruxsat beriladi. Bir nechta bo'lsa vergul bilan ajrating.
+ALLOWED_GITHUB_USERNAME = "sizning_github_username"
+
+# QUYIDAGI IKKITASINI HECH QACHON shu faylga yozmang — ular SIR!
+# Terminalda quyidagi buyruqlar bilan alohida qo'shing:
+#
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+#   npx wrangler secret put SESSION_SECRET
+#
+# SESSION_SECRET uchun istalgan uzun tasodifiy matn kifoya, masalan:
+#   openssl rand -hex 32
